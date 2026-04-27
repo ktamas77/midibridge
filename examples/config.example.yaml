@@ -1,0 +1,61 @@
+# midibridge config
+#
+# Defines:
+#   - HTTP server settings
+#   - one or more MIDI output ports (each can be a virtual port that other apps
+#     subscribe to, or an existing system port by name)
+#   - REST routes that translate to MIDI messages
+#
+# Each route accepts a body and writes one or more MIDI messages to a target port.
+#
+# Run with:
+#   midibridge --config /path/to/config.yaml
+#
+# A virtual port appears in CoreMIDI as if it were a physical device — receiving
+# apps (Vythm, Ableton, etc.) just need to subscribe to it.
+
+http:
+  host: 0.0.0.0
+  port: 7900
+
+ports:
+  # A virtual port: midibridge creates it; receiving apps subscribe to "midibridge".
+  - name: midibridge
+    virtual: true
+
+  # An existing system port by name (will fail to open if not found):
+  # - name: IAC Driver Bus 1
+  #   virtual: false
+
+# Built-in routes are always available:
+#   POST /cc        { port?, channel, cc, value }
+#   POST /note      { port?, channel, note, velocity, durationMs? }
+#   POST /noteon    { port?, channel, note, velocity }
+#   POST /noteoff   { port?, channel, note, velocity? }
+#   POST /program   { port?, channel, program }
+#   POST /clock     { port? }
+#   POST /start     { port? }
+#   POST /stop      { port? }
+#   POST /continue  { port? }
+#   POST /raw       { port?, type, data }      # for advanced use
+#
+# `port` defaults to the first port in `ports`.
+
+# Optional: define named higher-level routes that fan out to one or more
+# MIDI messages. The body of the POST is passed to each message template
+# (use {{paramName}} placeholders).
+routes:
+  - path: /preset
+    description: Switch Vythm preset via Program Change
+    messages:
+      - { type: program, port: midibridge, channel: 1, program: "{{program}}" }
+
+  - path: /flash
+    description: Trigger a quick note burst (good for stream events)
+    messages:
+      - { type: note, port: midibridge, channel: 1, note: 60, velocity: 100, durationMs: 100 }
+
+  - path: /strobe
+    description: Send a CC at a fixed value
+    messages:
+      - { type: cc, port: midibridge, channel: 1, cc: 20, value: 127 }

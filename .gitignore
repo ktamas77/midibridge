@@ -1,0 +1,20 @@
+node_modules
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+config.yaml
+!examples/config.example.yaml
+dist
+out
+build
+.vscode
+.idea
+
+# Swift / SwiftPM
+menubar/.build
+menubar/.swiftpm
+menubar/Package.resolved
+*.xcodeproj
+DerivedData

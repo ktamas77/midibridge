@@ -1,0 +1,44 @@
+{
+  "name": "midibridge",
+  "version": "0.1.0",
+  "description": "Tiny daemon that bridges incoming HTTP REST requests to local CoreMIDI ports on macOS (and Linux/Windows). YAML-configurable. Includes a launchd recipe and a Mac menubar status app.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "midibridge": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "dev": "node --watch src/cli.js",
+    "menubar": "cd menubar && npm install --no-audit --no-fund --silent && npm run start",
+    "install-launchd": "bash scripts/install-launchd.sh",
+    "uninstall-launchd": "bash scripts/uninstall-launchd.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "midi",
+    "rest",
+    "http",
+    "bridge",
+    "coremidi",
+    "rtp-midi",
+    "macos",
+    "vj",
+    "ableton",
+    "music"
+  ],
+  "author": "Tamas Kalman <ktamas77@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/ktamas77/midibridge",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ktamas77/midibridge.git"
+  },
+  "dependencies": {
+    "easymidi": "^3.2.0",
+    "express": "^4.21.1",
+    "js-yaml": "^4.1.0"
+  }
+}
